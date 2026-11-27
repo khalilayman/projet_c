@@ -1,24 +1,30 @@
-# Nom de l'éxecutable
-EXEC = prog
+CC = gcc
 
-# Liste des fichiers objects
-OBJS = main.o module.o
+EXEC = snake
 
-# Règle par défaut
+CFLAGS = -Wall -Wextra -Iinclude
+
+# Liste des fichiers objects de façon automatique
+SRC = $(wildcard src/*.c) \
+      $(wildcard src/core/*.c) \
+      $(wildcard src/ui/*.c) \
+      $(wildcard src/gameplay/*.c)
+
+OBJ = $(SRC:.c=.o)
+
+LDFLAGS = -lSDL2
+
 all: $(EXEC)
 
-# Edition des liens
-$(EXEC): $(OBJS)
-	@gcc $(OBJS) -o $(EXEC)
+$(EXEC): $(OBJ)
+	$(CC) $(OBJ) -o $(EXEC) $(LDFLAGS)
 
 # Compilation de chaque fichier .c en .o
 %.o: %.c
-	@gcc -c $< -o $@
+	$(CC) $(CFLAGS) -c $< -o $@
 
-# Nettoyage
 clean:
-	@rm -f $(OBJS) $(EXEC)
+	rm -f $(OBJ) $(EXEC)
 
-# Execution
 run: $(EXEC)
-	@./$(EXEC)
+	./$(EXEC)
